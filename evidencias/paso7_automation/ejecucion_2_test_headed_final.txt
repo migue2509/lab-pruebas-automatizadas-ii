@@ -1,0 +1,20 @@
+
+> stockpascual-automation@1.0.0 test:headed
+> playwright test --headed
+
+
+Running 6 tests using 1 worker
+
+  ✘  1 tests/stockpascual-bugs-conocidos.spec.ts:47:3 › Bugs conocidos (falla esperada) › BUG-01: OUT mayor al stock no debe dejar stock negativo (3.9s)
+  ✘  2 tests/stockpascual-bugs-conocidos.spec.ts:57:3 › Bugs conocidos (falla esperada) › BUG-02: ADJUST debe fijar el stock al valor contado (3.9s)
+  ✘  3 tests/stockpascual-bugs-conocidos.spec.ts:67:3 › Bugs conocidos (falla esperada) › BUG-09: la búsqueda no debe distinguir mayúsculas (3.6s)
+  ✓  4 tests/stockpascual-e2e.spec.ts:59:3 › E2E negocio StockPascual › crear producto, registrar IN y OUT, validar stock y alerta de stock bajo (1.3s)
+  ✓  5 tests/stockpascual-smoke.spec.ts:7:1 › login admin y ver dashboard (481ms)
+  ✓  6 tests/stockpascual-smoke.spec.ts:17:1 › operador no ve botón + Producto (532ms)
+
+  6 passed (14.4s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
