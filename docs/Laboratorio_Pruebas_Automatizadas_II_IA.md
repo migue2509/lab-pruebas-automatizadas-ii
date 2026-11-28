@@ -15,8 +15,8 @@
 
 | # | Nombre completo |
 |---|-----------------|
-| 1 | |
-| 2 | |
+| 1 | Andres Gutiérrez |
+| 2 | Miguel Ospina Rua |
 | 3 | |
 
 ---
