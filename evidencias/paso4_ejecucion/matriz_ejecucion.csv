@@ -1,0 +1,40 @@
+﻿Case_ID,Titulo,Prioridad,Ejecutado_por,Resultado,Bug_relacionado,Notas
+TC-AUT-01,Login admin exitoso,P0,Equipo (ejecución con Playwright),PASS,,"Ingresa al Dashboard. Usuario mostrado: ""Ana Admin · admin"""
+TC-AUT-02,Login operador muestra su rol,P1,Equipo (ejecución con Playwright),PASS,,"Ingresa y muestra ""Carlos Operador · operator"""
+TC-AUT-03,Login con contraseña incorrecta,P1,Equipo (ejecución con Playwright),PASS,,"Mensaje: ""Credenciales inválidas"" y no entra a la app"
+TC-AUT-04,Cerrar sesión vuelve al login,P2,Equipo (ejecución con Playwright),PASS,,Cerrar sesión regresa a la pantalla de login (recorrido Paso 1)
+TC-PRO-01,Crear producto válido,P0,Equipo (ejecución con Playwright),PASS,,Producto creado: HDM-2M-10 | Cable HDMI 2m | $ 25.000 | stock 12 | mín 5 | OK
+TC-PRO-02,Editar precio de un producto,P1,Equipo (ejecución con Playwright),PASS,,"Precio ahora $ 195.000, stock se mantiene en 22; campo stock deshabilitado en edición: true"
+TC-PRO-03,Eliminar producto con confirmación,P1,Equipo (ejecución con Playwright),PASS,,Se pidió confirmación (confirm: ¿Eliminar este producto?). Producto en la tabla después: no
+TC-PRO-04,Búsqueda sin distinguir mayúsculas,P1,Equipo (ejecución con Playwright),FAIL,BUG-09,"Resultados → ""mouse"": 0, ""Mouse"": 1, ""MOUSE"": 0"
+TC-PRO-05,Búsqueda por SKU parcial en minúsculas,P2,Equipo (ejecución con Playwright),FAIL,BUG-09,"""mon-24"" encuentra el monitor: no (Sin resultados); ""MON-24"": sí"
+TC-PRO-06,Filtro por categoría,P2,Equipo (ejecución con Playwright),PASS,,"Resultados: MOU-WL-02, TEC-MEC-03"
+TC-PRO-07,Filtro Solo stock bajo,P2,Equipo (ejecución con Playwright),PASS,,"Resultados: MOU-WL-02, MON-24-04, AUD-BT-05"
+TC-MOV-01,Entrada IN suma al stock,P0,Equipo (ejecución con Playwright),PASS,,Stock después del IN: 55 (esperado 55)
+TC-MOV-02,Salida OUT resta del stock,P0,Equipo (ejecución con Playwright),PASS,,Stock después del OUT: 15 (esperado 15)
+TC-MOV-03,OUT igual al stock deja 0 y Agotado,P1,Equipo (ejecución con Playwright),PASS,,"Stock: 0, estado: Agotado"
+TC-MOV-04,ADJUST fija el stock al conteo físico,P0,Equipo (ejecución con Playwright),FAIL,BUG-02,Stock después del ADJUST a 20: 42
+TC-MOV-05,El movimiento queda en el historial,P1,Equipo (ejecución con Playwright),PASS,,"Primera fila: 28/11/2026, 5:25:39 p. m. | CAB-USB-01 | Cable USB-C 1m | OUT | 2 | Entrega lab electrónica | operador"
+TC-ALE-01,Alertas muestra productos con stock <= mínimo,P1,Equipo (ejecución con Playwright),PASS,,"Alertas: MOU-WL-02, MON-24-04, AUD-BT-05"
+TC-ALE-02,Frontera: stock igual al mínimo genera alerta,P1,Equipo (ejecución con Playwright),PASS,,"Alertas: MOU-WL-02, MON-24-04, AUD-BT-05, TON-HP-11"
+TC-DAS-01,Métricas y valor del inventario con datos semilla,P0,Equipo (ejecución con Playwright),FAIL,BUG-03,"Métricas: {""Productos activos"":""5"",""Stock bajo"":""3"",""Agotados"":""1"",""Valor inventario"":""$ 6.841"",""Movimientos"":""2""}. Valor esperado Σ stock×precio = $ 6.841.200"
+TC-EXP-01,CSV exporta todos los productos,P0,Equipo (ejecución con Playwright),FAIL,BUG-04,"Filas de datos en CSV: 3 de 5 productos. Faltan: MON-24-04, AUD-BT-05"
+TC-EXP-02,CSV conserva columnas con nombres con coma,P2,Equipo (ejecución con Playwright),FAIL,BUG-11,"Línea exportada: PIL-AA-12,Pilas AA, paquete x4,General,12000,30,10,A-05 → 8 columnas al separar por coma (deberían ser 7); nombre entre comillas: no"
+TC-NEG-01,OUT mayor al stock debe rechazarse,P0,Equipo (ejecución con Playwright),FAIL,BUG-01,"Respuesta: se registró sin error. Stock final: -7, estado Agotado"
+TC-NEG-02,SKU duplicado debe rechazarse,P0,Equipo (ejecución con Playwright),FAIL,BUG-05,Error mostrado: ninguno. Filas con SKU CAB-USB-01: 2
+TC-NEG-03,Precio negativo debe rechazarse,P0,Equipo (ejecución con Playwright),FAIL,BUG-06,Se creó con precio -$ 5.000
+TC-NEG-04,Stock inicial negativo debe rechazarse,P1,Equipo (ejecución con Playwright),FAIL,BUG-07,Se creó con stock -10 (estado Agotado)
+TC-NEG-05,Cantidad 0 debe rechazarse,P1,Equipo (ejecución con Playwright),PASS,,"Bloqueado: ""Value must be greater than or equal to 1."". Stock sigue en 40"
+TC-NEG-06,Cantidad -1 debe rechazarse,P1,Equipo (ejecución con Playwright),PASS,,"Bloqueado: ""Value must be greater than or equal to 1."". Stock sigue en 40"
+TC-NEG-07,Producto sin SKU debe rechazarse,P1,Equipo (ejecución con Playwright),FAIL,BUG-12,"Se creó con SKU vacío ("""")"
+TC-NEG-08,Editar precio a negativo debe rechazarse,P2,Equipo (ejecución con Playwright),FAIL,BUG-06,Precio después de editar: -$ 18.900
+TC-SEG-01,"Operador no ve crear, editar ni eliminar",P0,Equipo (ejecución con Playwright),PASS,,"Botones visibles → +Producto: 0, Editar: 0, Eliminar: 0"
+TC-SEG-02,Operador no puede crear producto por API,P0,Equipo (ejecución con Playwright),PASS,,"POST /api/products con token de operador → HTTP 403 ""Solo admin puede realizar esta acción"""
+TC-SEG-03,Operador no puede editar ni eliminar por API,P0,Equipo (ejecución con Playwright),PASS,,PUT y DELETE con token de operador → HTTP 403 en ambos
+TC-SEG-04,XSS almacenado en nombre no se ejecuta,P0,Equipo (ejecución con Playwright),FAIL,BUG-08,"En Productos el nombre se ve como texto. Al abrir ""+ Movimiento"": alertas ejecutadas = 1 (alert: XSS-StockPascual); etiquetas <img> inyectadas en el select = 1"
+TC-SEG-05,API sin token responde 401,P1,Equipo (ejecución con Playwright),PASS,,"GET /api/products sin token → HTTP 401 ""No autenticado"""
+TC-INT-01,IN actualiza valor del dashboard y contador de movimientos,P0,Equipo (ejecución con Playwright),FAIL,BUG-03,"Valor antes $ 6.841, después $ 8.731 (diferencia $ 1.890, esperada $ 1.890.000). Movimientos 2 → 3"
+TC-INT-02,Eliminar producto con movimientos sin inconsistencias,P1,Equipo (ejecución con Playwright),FAIL,BUG-10,"Movimientos en historial con ""(producto eliminado)"" y SKU ""—"": 2. Contador de movimientos del dashboard: 2 → 2 (sigue contando los del producto borrado)"
+TC-INT-03,"El stock coincide en Productos, selector y CSV",P1,Equipo (ejecución con Playwright),PASS,,"Productos: 20 | selector: ""MOU-WL-02 — Mouse inalámbrico (stock: 20)"" | CSV: 20 | Primer intento BLOCKED por error del script de ejecución (el modal de movimiento no se cerró con Escape y la descarga del CSV no se disparó). Se corrigió el script (cerrar con 'Cancelar') y se re-ejecutó: PASS."
+TC-E2E-01,Flujo de negocio: crear → IN → OUT → alerta → CSV,P0,Equipo (ejecución con Playwright),FAIL,BUG-04,Stock final 3 (esperado 3); aparece en Alertas: sí; aparece en CSV: no
+TC-UX-01,Cancelar cierra el formulario de nuevo producto,P2,Equipo (ejecución con Playwright),FAIL,BUG-17,"El modal sigue abierto; el navegador pide llenar Nombre (""Please fill out this field."")"

@@ -1,0 +1,285 @@
+{
+  "fecha": "2026-11-28T22:26:41.805Z",
+  "results": [
+    {
+      "id": "TC-AUT-01",
+      "title": "Login admin exitoso",
+      "status": "PASS",
+      "actual": "Ingresa al Dashboard. Usuario mostrado: \"Ana Admin · admin\"",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-AUT-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-AUT-03",
+      "title": "Login con contraseña incorrecta",
+      "status": "PASS",
+      "actual": "Mensaje: \"Credenciales inválidas\" y no entra a la app",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-AUT-03.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-SEG-01",
+      "title": "Operador no ve opciones de crear/editar/eliminar",
+      "status": "PASS",
+      "actual": "Botones visibles → +Producto: 0, Editar: 0, Eliminar: 0",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-SEG-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-PRO-01",
+      "title": "Crear producto válido",
+      "status": "PASS",
+      "actual": "Producto creado: HDM-2M-10 | Cable HDMI 2m | $ 25.000 | stock 12 | mín 5 | OK",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-PRO-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-PRO-02",
+      "title": "Editar precio de producto",
+      "status": "PASS",
+      "actual": "Precio ahora $ 195.000, stock se mantiene en 22; campo stock deshabilitado en edición: true",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-PRO-02.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-PRO-03",
+      "title": "Eliminar producto",
+      "status": "PASS",
+      "actual": "Se pidió confirmación (confirm: ¿Eliminar este producto?). Producto en la tabla después: no",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-PRO-03.png",
+      "dialogs": [
+        "confirm: ¿Eliminar este producto?"
+      ]
+    },
+    {
+      "id": "TC-PRO-04",
+      "title": "Búsqueda sin distinguir mayúsculas (mouse / Mouse / MOUSE)",
+      "status": "FAIL",
+      "actual": "Resultados → \"mouse\": 0, \"Mouse\": 1, \"MOUSE\": 0",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-PRO-04.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-PRO-05",
+      "title": "Búsqueda por SKU parcial en minúsculas (mon-24)",
+      "status": "FAIL",
+      "actual": "\"mon-24\" encuentra el monitor: no (Sin resultados); \"MON-24\": sí",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-PRO-05.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-PRO-06",
+      "title": "Filtro por categoría Periféricos",
+      "status": "PASS",
+      "actual": "Resultados: MOU-WL-02, TEC-MEC-03",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-PRO-06.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-PRO-07",
+      "title": "Filtro Solo stock bajo",
+      "status": "PASS",
+      "actual": "Resultados: MOU-WL-02, MON-24-04, AUD-BT-05",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-PRO-07.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-MOV-01",
+      "title": "Entrada IN suma al stock (CAB-USB-01 40 + 15)",
+      "status": "PASS",
+      "actual": "Stock después del IN: 55 (esperado 55)",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-MOV-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-MOV-02",
+      "title": "Salida OUT resta del stock (TEC-MEC-03 22 - 7)",
+      "status": "PASS",
+      "actual": "Stock después del OUT: 15 (esperado 15)",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-MOV-02.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-MOV-03",
+      "title": "OUT igual al stock deja 0 y estado Agotado (MON-24-04 3 - 3)",
+      "status": "PASS",
+      "actual": "Stock: 0, estado: Agotado",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-MOV-03.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-MOV-04",
+      "title": "ADJUST fija el stock al conteo físico (TEC-MEC-03 22 → 20)",
+      "status": "FAIL",
+      "actual": "Stock después del ADJUST a 20: 42",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-MOV-04.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-MOV-05",
+      "title": "El movimiento queda en el historial con usuario y motivo",
+      "status": "PASS",
+      "actual": "Primera fila: 28/11/2026, 5:25:39 p. m. | CAB-USB-01 | Cable USB-C 1m | OUT | 2 | Entrega lab electrónica | operador",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-MOV-05.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-ALE-01",
+      "title": "Alertas lista productos con stock <= mínimo",
+      "status": "PASS",
+      "actual": "Alertas: MOU-WL-02, MON-24-04, AUD-BT-05",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-ALE-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-ALE-02",
+      "title": "Frontera: stock igual al mínimo aparece en alertas",
+      "status": "PASS",
+      "actual": "Alertas: MOU-WL-02, MON-24-04, AUD-BT-05, TON-HP-11",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-ALE-02.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-DAS-01",
+      "title": "Dashboard: métricas y valor de inventario con datos semilla",
+      "status": "FAIL",
+      "actual": "Métricas: {\"Productos activos\":\"5\",\"Stock bajo\":\"3\",\"Agotados\":\"1\",\"Valor inventario\":\"$ 6.841\",\"Movimientos\":\"2\"}. Valor esperado Σ stock×precio = $ 6.841.200",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-DAS-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-EXP-01",
+      "title": "CSV exporta todos los productos",
+      "status": "FAIL",
+      "actual": "Filas de datos en CSV: 3 de 5 productos. Faltan: MON-24-04, AUD-BT-05",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-EXP-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-EXP-02",
+      "title": "CSV mantiene columnas con nombre que contiene coma",
+      "status": "FAIL",
+      "actual": "Línea exportada: PIL-AA-12,Pilas AA, paquete x4,General,12000,30,10,A-05 → 8 columnas al separar por coma (deberían ser 7); nombre entre comillas: no",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-EXP-02.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-NEG-01",
+      "title": "OUT mayor al stock debe rechazarse (MON-24-04 stock 3, OUT 10)",
+      "status": "FAIL",
+      "actual": "Respuesta: se registró sin error. Stock final: -7, estado Agotado",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-NEG-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-NEG-02",
+      "title": "SKU duplicado debe rechazarse (CAB-USB-01)",
+      "status": "FAIL",
+      "actual": "Error mostrado: ninguno. Filas con SKU CAB-USB-01: 2",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-NEG-02.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-NEG-03",
+      "title": "Precio negativo debe rechazarse (-5000)",
+      "status": "FAIL",
+      "actual": "Se creó con precio -$ 5.000",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-NEG-03.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-NEG-04",
+      "title": "Stock inicial negativo debe rechazarse (-10)",
+      "status": "FAIL",
+      "actual": "Se creó con stock -10 (estado Agotado)",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-NEG-04.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-NEG-05",
+      "title": "Cantidad 0 en movimiento debe rechazarse",
+      "status": "PASS",
+      "actual": "Bloqueado: \"Value must be greater than or equal to 1.\". Stock sigue en 40",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-NEG-05.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-NEG-06",
+      "title": "Cantidad -1 en movimiento OUT debe rechazarse",
+      "status": "PASS",
+      "actual": "Bloqueado: \"Value must be greater than or equal to 1.\". Stock sigue en 40",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-NEG-06.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-NEG-07",
+      "title": "Producto sin SKU debe rechazarse",
+      "status": "FAIL",
+      "actual": "Se creó con SKU vacío (\"\")",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-NEG-07.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-NEG-08",
+      "title": "Editar precio a negativo debe rechazarse",
+      "status": "FAIL",
+      "actual": "Precio después de editar: -$ 18.900",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-NEG-08.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-SEG-04",
+      "title": "XSS: nombre con <img src=x onerror=alert(1)> no debe ejecutarse",
+      "status": "FAIL",
+      "actual": "En Productos el nombre se ve como texto. Al abrir \"+ Movimiento\": alertas ejecutadas = 1 (alert: XSS-StockPascual); etiquetas <img> inyectadas en el select = 1",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-SEG-04.png",
+      "dialogs": [
+        "alert: XSS-StockPascual",
+        "alert: XSS-StockPascual"
+      ]
+    },
+    {
+      "id": "TC-INT-01",
+      "title": "Integridad: IN de 10 a TEC-MEC-03 sube el valor en $1.890.000 y +1 movimiento",
+      "status": "FAIL",
+      "actual": "Valor antes $ 6.841, después $ 8.731 (diferencia $ 1.890, esperada $ 1.890.000). Movimientos 2 → 3",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-INT-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-INT-02",
+      "title": "Integridad: eliminar producto con movimientos no deja inconsistencias",
+      "status": "FAIL",
+      "actual": "Movimientos en historial con \"(producto eliminado)\" y SKU \"—\": 2. Contador de movimientos del dashboard: 2 → 2 (sigue contando los del producto borrado)",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-INT-02.png",
+      "dialogs": [
+        "confirm: ¿Eliminar este producto?"
+      ]
+    },
+    {
+      "id": "TC-INT-03",
+      "title": "Integridad: stock igual en Productos, selector de movimientos y CSV",
+      "status": "PASS",
+      "actual": "Productos: 20 | selector: \"MOU-WL-02 — Mouse inalámbrico (stock: 20)\" | CSV: 20",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-INT-03.png",
+      "dialogs": [],
+      "notas_ejecucion": "Primer intento BLOCKED por error del script de ejecución (el modal de movimiento no se cerró con Escape y la descarga del CSV no se disparó). Se corrigió el script (cerrar con 'Cancelar') y se re-ejecutó: PASS."
+    },
+    {
+      "id": "TC-E2E-01",
+      "title": "E2E negocio: crear → IN 20 → OUT 17 → alerta → CSV",
+      "status": "FAIL",
+      "actual": "Stock final 3 (esperado 3); aparece en Alertas: sí; aparece en CSV: no",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-E2E-01.png",
+      "dialogs": []
+    },
+    {
+      "id": "TC-UX-01",
+      "title": "Botón Cancelar cierra el formulario de nuevo producto vacío",
+      "status": "FAIL",
+      "actual": "El modal sigue abierto; el navegador pide llenar Nombre (\"Please fill out this field.\")",
+      "evidence": "evidencias/paso4_ejecucion/capturas/TC-UX-01.png",
+      "dialogs": []
+    }
+  ]
+}

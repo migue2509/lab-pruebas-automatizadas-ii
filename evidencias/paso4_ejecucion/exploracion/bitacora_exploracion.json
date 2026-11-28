@@ -1,0 +1,174 @@
+{
+  "inicio": "2026-11-28T22:27:59.710Z",
+  "duracion_script_min": "0.0",
+  "log": [
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Preparación",
+      "dato": "Crear EXP-A-01 stock 10, mín 3, precio 12000",
+      "obs": "Creado id pd496498d, stock 10",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "OUT de 1",
+      "dato": "stock 10",
+      "obs": "HTTP 201, stock 9",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "OUT igual al stock",
+      "dato": "stock 9, OUT 9",
+      "obs": "HTTP 201, stock 0",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "OUT de 1 con stock 0",
+      "dato": "stock 0",
+      "obs": "HTTP 201, stock -1",
+      "candidato": "Stock negativo con stock 0 (mismo defecto que TC-NEG-01)"
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "IN para recuperar",
+      "dato": "IN 1",
+      "obs": "stock 0",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "ADJUST a 10 (conteo físico 10)",
+      "dato": "stock antes 0",
+      "obs": "stock 10",
+      "candidato": "Con stock 0 el ADJUST parece correcto; solo se nota el error cuando el stock no es 0"
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "ADJUST por debajo del stock",
+      "dato": "stock 10, conteo 4",
+      "obs": "stock 14 (esperado 4)",
+      "candidato": "ADJUST suma"
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "ADJUST a 0 (conteo físico vacío)",
+      "dato": "quantity 0",
+      "obs": "HTTP 400 \"Cantidad debe ser mayor a 0\"; stock 14",
+      "candidato": "No se puede registrar un conteo físico de 0"
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "IN decimal vía API",
+      "dato": "quantity 2.5",
+      "obs": "HTTP 201, stock 16.5",
+      "candidato": "Acepta cantidades decimales en unidades (API)"
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Cantidad vacía vía API",
+      "dato": "quantity \"\"",
+      "obs": "HTTP 400 Cantidad debe ser mayor a 0",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Cantidad extrema",
+      "dato": "IN 999999999",
+      "obs": "HTTP 201, stock 1000000015.5",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "OUT desde operador",
+      "dato": "token operador, OUT 5",
+      "obs": "HTTP 201, user operador",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "ADJUST desde operador",
+      "dato": "token operador, ADJUST 7",
+      "obs": "HTTP 201, stock 1000000017.5",
+      "candidato": "El operador puede hacer ajustes (permitido por RF-04, pero es una pregunta para el negocio)"
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Producto inexistente",
+      "dato": "productId no-existe",
+      "obs": "HTTP 404 Producto no encontrado",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Tipo inválido",
+      "dato": "type SALIDA",
+      "obs": "HTTP 400 Tipo inválido. Use IN, OUT o ADJUST",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Tipo en minúsculas",
+      "dato": "type out",
+      "obs": "HTTP 201 (lo acepta y lo convierte a OUT)",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Operador crea producto por API",
+      "dato": "POST /api/products",
+      "obs": "HTTP 403 Solo admin puede realizar esta acción",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Operador edita precio por API",
+      "dato": "PUT price 1",
+      "obs": "HTTP 403 Solo admin puede realizar esta acción",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "Operador elimina por API",
+      "dato": "DELETE",
+      "obs": "HTTP 403 Solo admin puede realizar esta acción",
+      "candidato": ""
+    },
+    {
+      "hora": "5:27:59 p. m.",
+      "exp": "API sin token",
+      "dato": "GET /api/products",
+      "obs": "HTTP 401 No autenticado",
+      "candidato": ""
+    },
+    {
+      "hora": "5:28:00 p. m.",
+      "exp": "Token tras cerrar sesión",
+      "dato": "token del operador después de 'Cerrar sesión'",
+      "obs": "GET /api/me → HTTP 200 {\"id\":2,\"username\":\"operador\",\"role\":\"operator\",\"name\":\"Carlos Operador\"}",
+      "candidato": "La sesión sigue válida en el servidor después de cerrar sesión"
+    },
+    {
+      "hora": "5:28:00 p. m.",
+      "exp": "Precio vacío y stock mínimo -5",
+      "dato": "price \"\" minStock -5",
+      "obs": "HTTP 201, price 0, minStock -5",
+      "candidato": "Acepta stock mínimo negativo y precio vacío → 0"
+    },
+    {
+      "hora": "5:28:00 p. m.",
+      "exp": "Precio y stock como texto",
+      "dato": "price \"abc\", stock \"diez\"",
+      "obs": "HTTP 201, price null, stock null",
+      "candidato": "Acepta valores no numéricos (quedan null/NaN)"
+    },
+    {
+      "hora": "5:28:00 p. m.",
+      "exp": "Dashboard después de NaN",
+      "dato": "GET /api/dashboard",
+      "obs": "inventoryValue null",
+      "candidato": "Un solo producto con precio inválido daña el valor total del inventario"
+    }
+  ]
+}
